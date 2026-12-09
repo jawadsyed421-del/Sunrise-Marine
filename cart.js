@@ -45,7 +45,7 @@
   /* ---------- UI ---------- */
   const drawer = $('#cart'), scrim = $('#cartScrim'), list = $('#cartList'),
         empty = $('#cartEmpty'), foot = $('#cartFoot'), openBtn = $('#cartOpen'),
-        nameIn = $('#cartName'), noteIn = $('#cartNote'), shareBtn = $('#cartShare'),
+        nameIn = $('#cartName'), noteIn = $('#cartNote'),
         toastEl = $('#cartToast');
 
   nameIn.value = localStorage.getItem(KEY + '-name') || '';
@@ -161,29 +161,83 @@
     return out.join('\n');
   }
 
-  $('#cartSend').addEventListener('click', () => {
-    if (!lines()) return;
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
-  });
+  /* ---------- one picture of the whole order ----------
+     A WhatsApp link cannot carry images, so on phones the order is sent through
+     the phone's share sheet as a single picture (every product photo, name and
+     quantity) together with the text. Elsewhere the text goes by WhatsApp link
+     with a photo link under each product. */
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  function wrap(ctx, text, maxW) {
+    const words = text.split(' '), out = []; let line = '';
+    for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    out.push(line); return out.slice(0, 2);
+  }
+  async function orderPicture() {
+    const ids = Object.keys(cart), cols = ids.length === 1 ? 1 : 2, T = 520, G = 24, P = 40, HEAD = 190, CAP = 118;
+    const rows = Math.ceil(ids.length / cols), W = P * 2 + cols * T + (cols - 1) * G, H = HEAD + rows * (T + CAP + G) + 90;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#06293a'); bg.addColorStop(1, '#031b27');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#8fe6f7'; x.font = '700 22px Montserrat, Arial, sans-serif'; x.fillText('SUNRISE MARINE · PRODUCT ENQUIRY', P, P + 22);
+    x.fillStyle = '#fff'; x.font = '800 44px Montserrat, Arial, sans-serif';
+    x.fillText(nameIn.value.trim() ? `From ${nameIn.value.trim()}` : 'New enquiry', P, P + 84);
+    x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '500 24px Manrope, Arial, sans-serif';
+    x.fillText(`${lines()} product${lines() === 1 ? '' : 's'} · ${totalQty()} pcs · ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`, P, P + 126);
+    const imgs = await Promise.all(ids.map(id => loadImg(catalog[id].img)));
+    ids.forEach((id, i) => {
+      const cx = P + (i % cols) * (T + G), cy = HEAD + Math.floor(i / cols) * (T + CAP + G), p = catalog[id];
+      x.fillStyle = 'rgba(255,255,255,.06)'; x.fillRect(cx, cy, T, T + CAP);
+      const im = imgs[i], s = Math.max(T / im.naturalWidth, T / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+      x.save(); x.beginPath(); x.rect(cx, cy, T, T); x.clip(); x.drawImage(im, cx + (T - w) / 2, cy + (T - h) / 2, w, h); x.restore();
+      x.fillStyle = '#ffb547'; x.beginPath(); x.arc(cx + 44, cy + 44, 28, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#2a1600'; x.font = '800 26px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.fillText(String(i + 1), cx + 44, cy + 54); x.textAlign = 'left';
+      x.fillStyle = '#fff'; x.font = '700 27px Montserrat, Arial, sans-serif';
+      wrap(x, p.name, T - 40).forEach((l, k) => x.fillText(l, cx + 20, cy + T + 40 + k * 34));
+      x.fillStyle = '#8fe6f7'; x.font = '800 26px Manrope, Arial, sans-serif'; x.fillText(`Qty: ${cart[id]}`, cx + 20, cy + T + CAP - 12);
+    });
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 20px Manrope, Arial, sans-serif';
+    x.fillText('Sunrise Marine · Ferry Wharf, Mazagaon, Mumbai · +91 98205 19116', P, H - 40);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+    return new File([blob], 'sunrise-marine-enquiry.jpg', { type: 'image/jpeg' });
+  }
 
-  // On phones that can share files, send the real pictures too (the user picks the chat).
-  const canShareFiles = !!(navigator.canShare && navigator.share) &&
+  const canShareFiles = !!(navigator.canShare && navigator.share) && matchMedia('(pointer:coarse)').matches &&
     (() => { try { return navigator.canShare({ files: [new File([''], 'x.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; } })();
-  if (canShareFiles) shareBtn.hidden = false;
-  shareBtn.addEventListener('click', async () => {
+
+  // Build the picture ahead of the tap: the share sheet must open straight after it.
+  let picture = null, pictureFor = '';
+  const signature = () => JSON.stringify([cart, nameIn.value.trim()]);
+  function preparePicture() {
+    if (!canShareFiles || !lines()) return;
+    const sig = signature(); if (sig === pictureFor && picture) return;
+    pictureFor = sig; picture = orderPicture().catch(() => null);
+  }
+  let prepT;
+  const schedulePrepare = () => { clearTimeout(prepT); prepT = setTimeout(preparePicture, 250); };
+  openBtn.addEventListener('click', schedulePrepare);
+  nameIn.addEventListener('input', schedulePrepare);
+  document.addEventListener('click', e => { if (e.target.closest('.add-btn,[data-step],[data-rm]')) schedulePrepare(); });
+
+  const openWhatsApp = () => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+
+  const sendBtn = $('#cartSend');
+  sendBtn.addEventListener('click', async () => {
     if (!lines()) return;
-    shareBtn.disabled = true; shareBtn.textContent = 'Preparing photos…';
+    if (!canShareFiles) { openWhatsApp(); return; }
+    preparePicture();
+    sendBtn.disabled = true; sendBtn.textContent = 'Attaching photos…';
     try {
-      const files = await Promise.all(Object.keys(cart).map(async id => {
-        const blob = await (await fetch(catalog[id].img)).blob();
-        return new File([blob], `${id}.webp`, { type: blob.type || 'image/webp' });
-      }));
-      const data = { files, text: message(false) + `\n\n(Please send to ${OWNER}: +91 98205 19116)` };
-      if (navigator.canShare(data)) await navigator.share(data);
-      else await navigator.share({ text: message() });
-    } catch (e) { /* user cancelled */ }
-    shareBtn.disabled = false; shareBtn.textContent = 'Share with photos';
+      const file = await picture;
+      const text = `To: ${OWNER} (Sunrise Marine) +91 98205 19116\n\n` + message(false);
+      if (file && navigator.canShare({ files: [file], text })) await navigator.share({ files: [file], text });
+      else openWhatsApp();
+    } catch (e) {
+      if (e && e.name !== 'AbortError') openWhatsApp();
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Send on WhatsApp';
   });
+  if (canShareFiles) $('#cartHint').textContent = 'Your list goes as one picture with every product photo, name and quantity. Pick WhatsApp, then Hatim Bhai (+91 98205 19116).';
 
   render();
 })();
