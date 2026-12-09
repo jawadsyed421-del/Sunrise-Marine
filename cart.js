@@ -13,17 +13,22 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---------- catalogue, read from the product cards ---------- */
+  /* ---------- catalogue ----------
+     Every page carries the full product list (#catalogData), so the cart is the
+     same on the home page (8 featured cards) and the products page (all 31). */
   const catalog = {};
+  try {
+    JSON.parse($('#catalogData').textContent).forEach(p => { catalog[p.id] = { ...p, card: null }; });
+  } catch (e) { /* fall back to the cards on this page */ }
   $$('#prodGrid .pcard').forEach(card => {
-    const img = $('img', card);
-    catalog[card.dataset.id] = {
-      id: card.dataset.id,
+    const id = card.dataset.id;
+    catalog[id] = catalog[id] || {
+      id,
       name: $('h3', card).textContent.trim(),
       cat: $('.pcard-body span', card).textContent.trim(),
-      img: img.getAttribute('src'),
-      card,
+      img: $('img', card).getAttribute('src'),
     };
+    catalog[id].card = card;
   });
 
   /* ---------- state ---------- */
@@ -59,6 +64,7 @@
     </div>`;
 
   function renderCard(p) {
+    if (!p.card) return;
     const act = $('.pcard-act', p.card), q = cart[p.id] || 0;
     p.card.classList.toggle('incart', q > 0);
     const has = !!$('.qty', act);

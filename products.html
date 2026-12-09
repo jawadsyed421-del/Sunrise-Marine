@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Products — Sunrise Marine, Ferry Wharf, Mumbai</title>
+<meta name="description" content="Product range of Sunrise Marine: navigation, lighting, safety, rope and chain, rigging hardware, fishing gear, pumps, paints and oils. Sunrise Marine stocks anchors, ropes, chains, shackles, navigation, safety and deck supplies beside Ferry Wharf, Mumbai." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav scrolled solid" id="nav">
+  <a href="index.html" class="brand" aria-label="Sunrise Marine home">
+    <svg class="brand-sun" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f29a1f"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#sunG)" stroke-width="3" stroke-linecap="round">
+        <line x1="32" y1="4" x2="32" y2="12"/><line x1="12" y1="12" x2="17.5" y2="17.5"/><line x1="52" y1="12" x2="46.5" y2="17.5"/>
+        <line x1="4" y1="32" x2="12" y2="32"/><line x1="60" y1="32" x2="52" y2="32"/>
+      </g>
+      <path d="M14 36a18 18 0 0 1 36 0z" fill="url(#sunG)"/>
+      <path d="M8 42c6 0 6 4 12 4s6-4 12-4 6 4 12 4 6-4 12-4" fill="none" stroke="#7fd6ea" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 52c5 0 5 3 9 3s5-3 9-3 5 3 9 3 5-3 9-3" fill="none" stroke="#7fd6ea" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </svg>
+    <span class="brand-text"><b>SUNRISE MARINE</b><small>SHIP CHANDLERS · MUMBAI</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="index.html#stock">Stock List</a>
+    <a href="products.html" class="active" aria-current="page">Products</a>
+    <a href="index.html#shop">Our Shop</a>
+    <a href="index.html#serve">Who We Serve</a>
+    <a href="index.html#visit">Visit &amp; Hours</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" type="button" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg><b class="cart-count" data-count>0</b></button>
+  <a href="index.html#contact" class="btn btn-nav">Enquire Now</a>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ============ PRODUCTS ============ -->
+<section class="products products-page" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="crumbs reveal"><a href="index.html">Home</a> <span>/</span> Products</p>
+      <p class="kicker reveal">Product range</p>
+      <h1 class="reveal">Products supplied by Sunrise Marine</h1>
+      <p class="reveal">Real photos of stock from the shop. Add what you need to your cart, set the quantity, and send the whole list to us on WhatsApp for a price.</p>
+    </div>
+    <div class="chips reveal" id="prodChips" role="tablist" aria-label="Filter products">
+        <button class="chip on" data-cat="all" type="button">All</button>
+        <button class="chip" data-cat="nav" type="button">Navigation</button>
+        <button class="chip" data-cat="light" type="button">Lighting</button>
+        <button class="chip" data-cat="safety" type="button">Safety</button>
+        <button class="chip" data-cat="rope" type="button">Rope &amp; chain</button>
+        <button class="chip" data-cat="hardware" type="button">Hardware &amp; rigging</button>
+        <button class="chip" data-cat="fishing" type="button">Fishing gear</button>
+        <button class="chip" data-cat="pumps" type="button">Pumps &amp; filters</button>
+        <button class="chip" data-cat="paint" type="button">Paints &amp; oils</button>
+    </div>
+    <div class="pgrid" id="prodGrid">
+      <article class="pcard reveal" data-id="onwa-kp128" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/onwa-kp128.webp" alt="ONWA KP-128 GPS navigator" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>ONWA KP-128 GPS navigator</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="haiyang-smart10" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/haiyang-smart10.webp" alt="Haiyang Smart 10″ chart plotter" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Haiyang Smart 10″ chart plotter</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="xinuo-chartplotter" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/xinuo-chartplotter.webp" alt="Xinuo marine GNSS chart plotter" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Xinuo marine GNSS chart plotter</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="brass-compasses" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/brass-compasses.webp" alt="Brass marine compasses" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Brass marine compasses</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="garmin-transducer" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/garmin-transducer.webp" alt="Garmin GT15M-TH transducer" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Garmin GT15M-TH transducer</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="underwater-led" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/underwater-led.webp" alt="Underwater LED fishing light" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>Underwater LED fishing light</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="underwater-5000w" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/underwater-5000w.webp" alt="Underwater fishing lights, 3000–5000 W" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>Underwater fishing lights, 3000–5000 W</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="led-deck-light" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/led-deck-light.webp" alt="24 V LED deck light, 36 / 50 W" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>24 V LED deck light, 36 / 50 W</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="nishica-torch" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/nishica-torch.webp" alt="Nishica rechargeable torch" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>Nishica rechargeable torch</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="life-jacket-orange" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/life-jacket-orange.webp" alt="Life jacket, orange" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Life jacket, orange</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="life-jacket-blue" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/life-jacket-blue.webp" alt="Life jacket, blue / red" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Life jacket, blue / red</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="lifebuoys" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/lifebuoys.webp" alt="Lifebuoy rings" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Lifebuoy rings</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="grip-gloves" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/grip-gloves.webp" alt="Nitrile grip gloves" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Nitrile grip gloves</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="safety-boots" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/safety-boots.webp" alt="Safety gumboots" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Safety gumboots</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="usha-martin-rope" data-cat="rope">
+        <div class="pcard-img"><img src="assets/products/usha-martin-rope.webp" alt="Usha Martin wire rope" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Rope &amp; chain</span><h3>Usha Martin wire rope</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="chains" data-cat="rope">
+        <div class="pcard-img"><img src="assets/products/chains.webp" alt="Galvanised &amp; SS chain" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Rope &amp; chain</span><h3>Galvanised &amp; SS chain</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="fishing-rope" data-cat="rope">
+        <div class="pcard-img"><img src="assets/products/fishing-rope.webp" alt="PP fishing rope" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Rope &amp; chain</span><h3>PP fishing rope</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="swivel-set" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/swivel-set.webp" alt="SS swivel (bhamra) set" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>SS swivel (bhamra) set</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="turnbuckle" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/turnbuckle.webp" alt="SS turnbuckle" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>SS turnbuckle</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="hdpe-pulley" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/hdpe-pulley.webp" alt="HDPE double &amp; single pulley blocks" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>HDPE double &amp; single pulley blocks</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="brass-pulley" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/brass-pulley.webp" alt="Brass pulley block" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>Brass pulley block</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="rope-fairlead" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/rope-fairlead.webp" alt="Nylon fairlead for Usha Martin rope" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>Nylon fairlead for Usha Martin rope</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="anchors" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/anchors.webp" alt="Boat anchors" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>Boat anchors</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="fishing-floats" data-cat="fishing">
+        <div class="pcard-img"><img src="assets/products/fishing-floats.webp" alt="Round fishing floats" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Fishing gear</span><h3>Round fishing floats</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="parachute-anchor" data-cat="fishing">
+        <div class="pcard-img"><img src="assets/products/parachute-anchor.webp" alt="Parachute sea anchor" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Fishing gear</span><h3>Parachute sea anchor</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="fish-box" data-cat="fishing">
+        <div class="pcard-img"><img src="assets/products/fish-box.webp" alt="220 L insulated fish box" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Fishing gear</span><h3>220 L insulated fish box</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="diesel-pump" data-cat="pumps">
+        <div class="pcard-img"><img src="assets/products/diesel-pump.webp" alt="24 V diesel transfer pump" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Pumps &amp; filters</span><h3>24 V diesel transfer pump</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="bilge-pump" data-cat="pumps">
+        <div class="pcard-img"><img src="assets/products/bilge-pump.webp" alt="3000 GPH bilge pump" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Pumps &amp; filters</span><h3>3000 GPH bilge pump</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="sea-cock-filter" data-cat="pumps">
+        <div class="pcard-img"><img src="assets/products/sea-cock-filter.webp" alt="Sea cock filter" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Pumps &amp; filters</span><h3>Sea cock filter</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="castrol-seamax" data-cat="paint">
+        <div class="pcard-img"><img src="assets/products/castrol-seamax.webp" alt="Castrol Seamax engine oil" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Paints &amp; oils</span><h3>Castrol Seamax engine oil</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+      <article class="pcard reveal" data-id="mogambo-paints" data-cat="paint">
+        <div class="pcard-img"><img src="assets/products/mogambo-paints.webp" alt="Mogambo antifouling paints" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Paints &amp; oils</span><h3>Mogambo antifouling paints</h3><div class="pcard-act"><button class="add-btn" type="button">Add to cart</button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta cta-slim">
+  <div class="wrap cta-inner">
+    <p class="kicker">Can’t see your part?</p>
+    <h2>Describe it, and we’ll find it on the wall.</h2>
+    <div class="p2-cta">
+      <a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20found%20Sunrise%20Marine%20on%20your%20website.%20I%20am%20looking%20for%20a%20part%20that%20is%20not%20on%20the%20products%20page." class="btn btn-gold" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a href="tel:+919820519116" class="btn btn-glass">Call the Shop</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <a href="index.html" class="brand"><span class="brand-text"><b>SUNRISE MARINE</b><small>SHIP CHANDLERS · MUMBAI</small></span></a>
+    <nav><a href="index.html#stock">Stock List</a><a href="products.html">Products</a><a href="index.html#visit">Visit &amp; Hours</a><a href="tel:+919820519116">+91 98205 19116</a></nav>
+    <small>© <span id="yr"></span> Sunrise Marine. All rights reserved.</small>
+  </div>
+</footer>
+
+<script type="application/json" id="catalogData">[{"id":"onwa-kp128","name":"ONWA KP-128 GPS navigator","cat":"Navigation","img":"assets/products/onwa-kp128.webp"},{"id":"haiyang-smart10","name":"Haiyang Smart 10″ chart plotter","cat":"Navigation","img":"assets/products/haiyang-smart10.webp"},{"id":"xinuo-chartplotter","name":"Xinuo marine GNSS chart plotter","cat":"Navigation","img":"assets/products/xinuo-chartplotter.webp"},{"id":"brass-compasses","name":"Brass marine compasses","cat":"Navigation","img":"assets/products/brass-compasses.webp"},{"id":"garmin-transducer","name":"Garmin GT15M-TH transducer","cat":"Navigation","img":"assets/products/garmin-transducer.webp"},{"id":"underwater-led","name":"Underwater LED fishing light","cat":"Lighting","img":"assets/products/underwater-led.webp"},{"id":"underwater-5000w","name":"Underwater fishing lights, 3000–5000 W","cat":"Lighting","img":"assets/products/underwater-5000w.webp"},{"id":"led-deck-light","name":"24 V LED deck light, 36 / 50 W","cat":"Lighting","img":"assets/products/led-deck-light.webp"},{"id":"nishica-torch","name":"Nishica rechargeable torch","cat":"Lighting","img":"assets/products/nishica-torch.webp"},{"id":"life-jacket-orange","name":"Life jacket, orange","cat":"Safety","img":"assets/products/life-jacket-orange.webp"},{"id":"life-jacket-blue","name":"Life jacket, blue / red","cat":"Safety","img":"assets/products/life-jacket-blue.webp"},{"id":"lifebuoys","name":"Lifebuoy rings","cat":"Safety","img":"assets/products/lifebuoys.webp"},{"id":"grip-gloves","name":"Nitrile grip gloves","cat":"Safety","img":"assets/products/grip-gloves.webp"},{"id":"safety-boots","name":"Safety gumboots","cat":"Safety","img":"assets/products/safety-boots.webp"},{"id":"usha-martin-rope","name":"Usha Martin wire rope","cat":"Rope & chain","img":"assets/products/usha-martin-rope.webp"},{"id":"chains","name":"Galvanised & SS chain","cat":"Rope & chain","img":"assets/products/chains.webp"},{"id":"fishing-rope","name":"PP fishing rope","cat":"Rope & chain","img":"assets/products/fishing-rope.webp"},{"id":"swivel-set","name":"SS swivel (bhamra) set","cat":"Hardware & rigging","img":"assets/products/swivel-set.webp"},{"id":"turnbuckle","name":"SS turnbuckle","cat":"Hardware & rigging","img":"assets/products/turnbuckle.webp"},{"id":"hdpe-pulley","name":"HDPE double & single pulley blocks","cat":"Hardware & rigging","img":"assets/products/hdpe-pulley.webp"},{"id":"brass-pulley","name":"Brass pulley block","cat":"Hardware & rigging","img":"assets/products/brass-pulley.webp"},{"id":"rope-fairlead","name":"Nylon fairlead for Usha Martin rope","cat":"Hardware & rigging","img":"assets/products/rope-fairlead.webp"},{"id":"anchors","name":"Boat anchors","cat":"Hardware & rigging","img":"assets/products/anchors.webp"},{"id":"fishing-floats","name":"Round fishing floats","cat":"Fishing gear","img":"assets/products/fishing-floats.webp"},{"id":"parachute-anchor","name":"Parachute sea anchor","cat":"Fishing gear","img":"assets/products/parachute-anchor.webp"},{"id":"fish-box","name":"220 L insulated fish box","cat":"Fishing gear","img":"assets/products/fish-box.webp"},{"id":"diesel-pump","name":"24 V diesel transfer pump","cat":"Pumps & filters","img":"assets/products/diesel-pump.webp"},{"id":"bilge-pump","name":"3000 GPH bilge pump","cat":"Pumps & filters","img":"assets/products/bilge-pump.webp"},{"id":"sea-cock-filter","name":"Sea cock filter","cat":"Pumps & filters","img":"assets/products/sea-cock-filter.webp"},{"id":"castrol-seamax","name":"Castrol Seamax engine oil","cat":"Paints & oils","img":"assets/products/castrol-seamax.webp"},{"id":"mogambo-paints","name":"Mogambo antifouling paints","cat":"Paints & oils","img":"assets/products/mogambo-paints.webp"}]</script>
+<!-- ============ CART ============ -->
+<div class="cart-scrim" id="cartScrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Your cart" aria-hidden="true">
+  <header class="cart-head">
+    <div><p class="kicker">Your enquiry</p><h2>Cart <span data-count>0</span></h2></div>
+    <button class="cart-x" id="cartClose" type="button" aria-label="Close cart">&times;</button>
+  </header>
+  <div class="cart-body">
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-empty" id="cartEmpty">
+      <p>Your cart is empty.</p>
+      <a href="#prodGrid" class="btn btn-line" data-close>Browse products</a>
+    </div>
+  </div>
+  <footer class="cart-foot" id="cartFoot">
+    <label class="cart-field"><span>Your name</span><input id="cartName" type="text" placeholder="e.g. Imran, MV Sagar" autocomplete="name"/></label>
+    <label class="cart-field"><span>Note for the shop (optional)</span><textarea id="cartNote" rows="2" placeholder="Size, colour, delivery to boat…"></textarea></label>
+    <button class="btn btn-gold block" id="cartSend" type="button">Send on WhatsApp</button>
+    <p class="cart-hint" id="cartHint">Sends Hatim Bhai (+91 98205 19116) your list with each product’s photo, name and quantity.</p>
+    <button class="cart-clear" id="cartClear" type="button">Clear cart</button>
+  </footer>
+</aside>
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+
+<a class="wa-float" href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20found%20Sunrise%20Marine%20on%20your%20website.%20I%20want%20to%20enquire%20about%20a%20product." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="products.js"></script>
+<script src="cart.js" defer></script>
+</body>
+</html>
