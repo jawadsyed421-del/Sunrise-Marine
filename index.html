@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunrise Marine — Ship Chandlers, Ferry Wharf, Mumbai</title>
+<meta name="description" content="Sunrise Marine stocks anchors, ropes, chains, shackles, navigation, safety and deck supplies beside Ferry Wharf, Mumbai." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Sunrise Marine home">
+    <svg class="brand-sun" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f29a1f"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#sunG)" stroke-width="3" stroke-linecap="round">
+        <line x1="32" y1="4" x2="32" y2="12"/><line x1="12" y1="12" x2="17.5" y2="17.5"/><line x1="52" y1="12" x2="46.5" y2="17.5"/>
+        <line x1="4" y1="32" x2="12" y2="32"/><line x1="60" y1="32" x2="52" y2="32"/>
+      </g>
+      <path d="M14 36a18 18 0 0 1 36 0z" fill="url(#sunG)"/>
+      <path d="M8 42c6 0 6 4 12 4s6-4 12-4 6 4 12 4 6-4 12-4" fill="none" stroke="#7fd6ea" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 52c5 0 5 3 9 3s5-3 9-3 5 3 9 3 5-3 9-3" fill="none" stroke="#7fd6ea" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </svg>
+    <span class="brand-text"><b>SUNRISE MARINE</b><small>SHIP CHANDLERS · MUMBAI</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#top">Home</a>
+    <a href="#stock">Stock List</a>
+    <a href="#products">Products</a>
+    <a href="#shop">Our Shop</a>
+    <a href="#serve">Who We Serve</a>
+    <a href="#visit">Visit &amp; Hours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn btn-nav">Enquire Now</a>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<!-- ============ HERO (scroll-driven) ============ -->
+<section class="hero" id="top">
+  <div class="hero-sticky">
+    <canvas class="ocean" id="ocean" aria-hidden="true"></canvas>
+    <div class="water" id="water"><div class="water-tile" id="waterTile"></div><div class="water-caustic" id="caustic"></div></div>
+    <div class="vignette"></div>
+
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow" id="eyebrow">MEET MUMBAI’S SPECIALISTS IN</p>
+      <h1 class="hero-title" aria-label="Marine Supplies">
+        <span class="ht-left" id="htLeft">MARINE</span>
+        <span class="ht-gap"></span>
+        <span class="ht-right" id="htRight">SUPPLIES</span>
+      </h1>
+    </div>
+
+    <!-- Phase 2 headline that slides in once the boat has passed -->
+    <div class="hero-phase2" id="phase2">
+      <h2 class="p2-title">
+        <span class="p2-line" data-dir="-1">Everything the boat</span>
+        <span class="p2-line" data-dir="1">needs, <em>on one wall.</em></span>
+      </h2>
+      <p class="p2-sub">Anchors, ropes, chains, shackles, navigation and safety gear — stocked right beside the dock where the boats come in.</p>
+      <div class="p2-cta">
+        <a href="tel:+919820519116" class="btn btn-gold">Call the Shop</a>
+        <a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20found%20Sunrise%20Marine%20on%20your%20website.%20I%20want%20to%20enquire%20about%20a%20product." class="btn btn-glass" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a href="#visit" class="btn btn-line">Get Directions</a>
+      </div>
+    </div>
+
+    <!-- The ship: real photo layers (ship + its wake) -->
+    <div class="boat-wrap" id="boatWrap">
+      <img class="wake" id="wake" src="assets/wake-photo.webp" alt="" aria-hidden="true" draggable="false" />
+      <img class="boat" id="boat" src="assets/ship-photo.webp" alt="Container ship seen from above" draggable="false" />
+    </div>
+
+    <div class="hero-foot" id="heroFoot">
+      <p>Ropes, anchors, chains, shackles, navigation and safety gear — stocked beside the dock where the ships come in. If a vessel needs it, it’s already on our wall.</p>
+      <a href="#intro" class="scroll-down"><span>SCROLL DOWN</span><i><svg viewBox="0 0 24 24"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </div>
+
+    <div class="hero-progress"><span id="heroBar"></span></div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="intro" id="intro">
+  <div class="wrap intro-grid">
+    <div class="intro-media reveal">
+      <div class="ph ph-tall intro-photo"><img src="assets/shop/shop-counter.webp" alt="Inside the Sunrise Marine shop" loading="lazy" decoding="async"/></div>
+      <div class="rating-badge">
+        <div class="stars">★★★★★</div>
+        <b class="count" data-to="4.8" data-dec="1">0</b>
+        <span>Google rating</span>
+      </div>
+    </div>
+    <div class="intro-copy">
+      <p class="kicker reveal">Since day one · Beside Ferry Wharf</p>
+      <h2 class="reveal">Steps from Ferry Wharf, stocked for whatever comes through the door.</h2>
+      <p class="reveal">Sunrise Marine sits right by the New Ferry Wharf in Mazagaon — a working shop for a working harbour. Bring in a broken shackle or just describe the part, and there’s a good chance it’s already on the wall, wrapped and ready.</p>
+      <p class="reveal">From ground tackle and wire rope to chartplotters, compasses and life-saving gear, the shop covers what a boat actually needs to leave the dock — and what keeps it running once it’s out.</p>
+      <div class="hours-mini reveal">
+        <div><small>MON – SAT</small><b>11:00 AM – 8:00 PM</b></div>
+        <div><small>SUNDAY</small><b>11:00 AM – 1:00 PM</b></div>
+        <div class="open-now" id="openNow"><i></i><span>Checking…</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats wrap">
+    <div class="stat reveal"><b class="count" data-to="8">0</b><span>Product categories</span></div>
+    <div class="stat reveal"><b class="count" data-to="500" data-suffix="+">0</b><span>Items on the wall</span></div>
+    <div class="stat reveal"><b class="count" data-to="6.5" data-dec="1">0</b><span>Days a week open</span></div>
+    <div class="stat reveal"><b class="count" data-to="1" data-prefix="&lt;" data-suffix=" min">0</b><span>Walk from the wharf</span></div>
+  </div>
+</section>
+
+<!-- ============ BRANDS MARQUEE ============ -->
+<section class="brands">
+  <p class="kicker center">Authorised stock from names your crew already trusts</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>USHA MARTIN</span><span>CASTROL</span><span>GARMIN</span><span>ICOM</span><span>FURUNO</span><span>STANDARD HORIZON</span><span>GAMMA</span><span>3M MARINE</span>
+      <span>USHA MARTIN</span><span>CASTROL</span><span>GARMIN</span><span>ICOM</span><span>FURUNO</span><span>STANDARD HORIZON</span><span>GAMMA</span><span>3M MARINE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STOCK LIST ============ -->
+<section class="stock" id="stock">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker reveal">Stock list</p>
+      <h2 class="reveal">Marine hardware, accessories <br/>&amp; lubricants</h2>
+      <p class="reveal">Our current product range. For availability, call or WhatsApp the shop.</p>
+      <label class="search reveal">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="stockSearch" type="search" placeholder="Search the wall — e.g. 12mm shackle" />
+      </label>
+    </div>
+    <div class="stock-grid" id="stockGrid">
+      <article class="stock-card reveal tilt">
+        <h3>General Hardware &amp; Accessories</h3>
+        <ul>
+          <li>SS2 pot bollard</li><li>SS3 bollard</li><li>Wire rope</li><li>Swivel hooks</li><li>Thimbles</li><li>Turnbuckles</li><li>Cleats</li><li>Steel pulley blocks</li><li>Signal mirror</li><li>Deck light</li>
+        </ul>
+      </article>
+      <article class="stock-card reveal tilt">
+        <h3>Shackles, Swivels &amp; Couplings</h3>
+        <ul>
+          <li>D shackles — 10 mm to 32 mm</li><li>Bow shackles</li><li>Galvanised swivels</li><li>SS 316 eye-eye swivels</li><li>Chain connecting links</li><li>Kenter shackles</li><li>Pelican hooks</li><li>Mooring couplings</li>
+        </ul>
+      </article>
+      <article class="stock-card reveal tilt">
+        <h3>LED Lighting</h3>
+        <ul><li>LED navigation lights</li><li>12V &amp; 24V deck floodlights</li><li>Underwater fishing lights</li><li>Search lights</li><li>Anchor lights</li></ul>
+      </article>
+      <article class="stock-card reveal tilt">
+        <h3>Navigation &amp; VHF</h3>
+        <ul><li>VHF antenna — 8 ft</li><li>Handheld &amp; fixed VHF sets</li><li>GPS chartplotters</li><li>Magnetic compasses</li><li>Echo sounders</li></ul>
+      </article>
+      <article class="stock-card reveal tilt">
+        <h3>Ropes, Chains &amp; Anchors</h3>
+        <ul><li>Polypropylene &amp; nylon rope</li><li>Mooring hawsers</li><li>Galvanised anchor chain</li><li>Admiralty &amp; stockless anchors</li><li>Grapnel anchors</li></ul>
+      </article>
+      <article class="stock-card reveal tilt">
+        <h3>Lubricants</h3>
+        <ul><li>Castrol marine engine oils</li><li>Gear &amp; hydraulic oils</li><li>Marine grease</li><li>Anti-fouling &amp; deck paints</li><li>Rust preventives</li></ul>
+      </article>
+    </div>
+    <p class="no-results" id="noResults">Nothing matched — the wall changes daily. <a href="#contact">Ask the shop</a>.</p>
+  </div>
+</section>
+
+<!-- ============ WHO WE SERVE ============ -->
+<section class="serve" id="serve">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker reveal">Who we serve</p>
+      <h2 class="reveal">Marine supplies for working vessels and businesses</h2>
+      <p class="reveal">Sunrise Marine serves a broad range of marine customers from its Ferry Wharf, Mumbai shop.</p>
+    </div>
+    <div class="serve-grid">
+      <article class="serve-card reveal">
+        <span class="num">01</span>
+        <h3>Commercial shipping &amp; vessel operators</h3>
+        <p>Hardware, ropes, chains, deck supplies and maintenance consumables for vessels on tight turnarounds.</p>
+      </article>
+      <article class="serve-card reveal">
+        <span class="num">02</span>
+        <h3>Fishing businesses &amp; boat owners</h3>
+        <p>Fishing floats, ropes, lighting, safety items and boat accessories — for the fleet and the single trawler alike.</p>
+      </article>
+      <article class="serve-card reveal">
+        <span class="num">03</span>
+        <h3>Marine contractors &amp; repair teams</h3>
+        <p>Rigging fittings, wire rope, tools, fasteners and consumables for dry-dock and on-water repair work.</p>
+      </article>
+      <article class="serve-card reveal">
+        <span class="num">04</span>
+        <h3>Boat crews &amp; individual buyers</h3>
+        <p>Enquiries for navigation, protective equipment and everyday marine supplies — walk in, describe it, walk out with it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker reveal">Product range</p>
+      <h2 class="reveal">Products supplied by Sunrise Marine</h2>
+      <p class="reveal">Real photos of stock from the shop. Tap any product to ask for the current price on WhatsApp.</p>
+    </div>
+    <div class="chips reveal" id="prodChips" role="tablist" aria-label="Filter products">
+        <button class="chip on" data-cat="all" type="button">All</button>
+        <button class="chip" data-cat="nav" type="button">Navigation</button>
+        <button class="chip" data-cat="light" type="button">Lighting</button>
+        <button class="chip" data-cat="safety" type="button">Safety</button>
+        <button class="chip" data-cat="rope" type="button">Rope &amp; chain</button>
+        <button class="chip" data-cat="hardware" type="button">Hardware &amp; rigging</button>
+        <button class="chip" data-cat="fishing" type="button">Fishing gear</button>
+        <button class="chip" data-cat="pumps" type="button">Pumps &amp; filters</button>
+        <button class="chip" data-cat="paint" type="button">Paints &amp; oils</button>
+    </div>
+    <div class="pgrid" id="prodGrid">
+      <article class="pcard reveal" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/onwa-kp128.webp" alt="ONWA KP-128 GPS navigator" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>ONWA KP-128 GPS navigator</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20ONWA%20KP-128%20GPS%20navigator.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/haiyang-smart10.webp" alt="Haiyang Smart 10″ chart plotter" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Haiyang Smart 10″ chart plotter</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Haiyang%20Smart%2010%E2%80%B3%20chart%20plotter.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/xinuo-chartplotter.webp" alt="Xinuo marine GNSS chart plotter" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Xinuo marine GNSS chart plotter</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Xinuo%20marine%20GNSS%20chart%20plotter.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/brass-compasses.webp" alt="Brass marine compasses" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Brass marine compasses</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Brass%20marine%20compasses.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="nav">
+        <div class="pcard-img"><img src="assets/products/garmin-transducer.webp" alt="Garmin GT15M-TH transducer" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Navigation</span><h3>Garmin GT15M-TH transducer</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Garmin%20GT15M-TH%20transducer.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/underwater-led.webp" alt="Underwater LED fishing light" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>Underwater LED fishing light</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Underwater%20LED%20fishing%20light.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/underwater-5000w.webp" alt="Underwater fishing lights, 3000–5000 W" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>Underwater fishing lights, 3000–5000 W</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Underwater%20fishing%20lights%2C%203000%E2%80%935000%20W.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/led-deck-light.webp" alt="24 V LED deck light, 36 / 50 W" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>24 V LED deck light, 36 / 50 W</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%2024%20V%20LED%20deck%20light%2C%2036%20/%2050%20W.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="light">
+        <div class="pcard-img"><img src="assets/products/nishica-torch.webp" alt="Nishica rechargeable torch" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Lighting</span><h3>Nishica rechargeable torch</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Nishica%20rechargeable%20torch.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/life-jacket-orange.webp" alt="Life jacket, orange" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Life jacket, orange</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Life%20jacket%2C%20orange.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/life-jacket-blue.webp" alt="Life jacket, blue / red" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Life jacket, blue / red</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Life%20jacket%2C%20blue%20/%20red.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/lifebuoys.webp" alt="Lifebuoy rings" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Lifebuoy rings</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Lifebuoy%20rings.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/grip-gloves.webp" alt="Nitrile grip gloves" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Nitrile grip gloves</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Nitrile%20grip%20gloves.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="safety">
+        <div class="pcard-img"><img src="assets/products/safety-boots.webp" alt="Safety gumboots" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Safety</span><h3>Safety gumboots</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Safety%20gumboots.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="rope">
+        <div class="pcard-img"><img src="assets/products/usha-martin-rope.webp" alt="Usha Martin wire rope" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Rope &amp; chain</span><h3>Usha Martin wire rope</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Usha%20Martin%20wire%20rope.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="rope">
+        <div class="pcard-img"><img src="assets/products/chains.webp" alt="Galvanised &amp; SS chain" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Rope &amp; chain</span><h3>Galvanised &amp; SS chain</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Galvanised%20%26%20SS%20chain.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="rope">
+        <div class="pcard-img"><img src="assets/products/fishing-rope.webp" alt="PP fishing rope" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Rope &amp; chain</span><h3>PP fishing rope</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20PP%20fishing%20rope.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/swivel-set.webp" alt="SS swivel (bhamra) set" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>SS swivel (bhamra) set</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20SS%20swivel%20%28bhamra%29%20set.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/turnbuckle.webp" alt="SS turnbuckle" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>SS turnbuckle</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20SS%20turnbuckle.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/hdpe-pulley.webp" alt="HDPE double &amp; single pulley blocks" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>HDPE double &amp; single pulley blocks</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20HDPE%20double%20%26%20single%20pulley%20blocks.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/brass-pulley.webp" alt="Brass pulley block" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>Brass pulley block</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Brass%20pulley%20block.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/rope-fairlead.webp" alt="Nylon fairlead for Usha Martin rope" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>Nylon fairlead for Usha Martin rope</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Nylon%20fairlead%20for%20Usha%20Martin%20rope.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="hardware">
+        <div class="pcard-img"><img src="assets/products/anchors.webp" alt="Boat anchors" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Hardware &amp; rigging</span><h3>Boat anchors</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Boat%20anchors.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="fishing">
+        <div class="pcard-img"><img src="assets/products/fishing-floats.webp" alt="Round fishing floats" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Fishing gear</span><h3>Round fishing floats</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Round%20fishing%20floats.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="fishing">
+        <div class="pcard-img"><img src="assets/products/parachute-anchor.webp" alt="Parachute sea anchor" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Fishing gear</span><h3>Parachute sea anchor</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Parachute%20sea%20anchor.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="fishing">
+        <div class="pcard-img"><img src="assets/products/fish-box.webp" alt="220 L insulated fish box" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Fishing gear</span><h3>220 L insulated fish box</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20220%20L%20insulated%20fish%20box.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="pumps">
+        <div class="pcard-img"><img src="assets/products/diesel-pump.webp" alt="24 V diesel transfer pump" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Pumps &amp; filters</span><h3>24 V diesel transfer pump</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%2024%20V%20diesel%20transfer%20pump.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="pumps">
+        <div class="pcard-img"><img src="assets/products/bilge-pump.webp" alt="3000 GPH bilge pump" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Pumps &amp; filters</span><h3>3000 GPH bilge pump</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%203000%20GPH%20bilge%20pump.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="pumps">
+        <div class="pcard-img"><img src="assets/products/sea-cock-filter.webp" alt="Sea cock filter" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Pumps &amp; filters</span><h3>Sea cock filter</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Sea%20cock%20filter.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="paint">
+        <div class="pcard-img"><img src="assets/products/castrol-seamax.webp" alt="Castrol Seamax engine oil" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Paints &amp; oils</span><h3>Castrol Seamax engine oil</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Castrol%20Seamax%20engine%20oil.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+      <article class="pcard reveal" data-cat="paint">
+        <div class="pcard-img"><img src="assets/products/mogambo-paints.webp" alt="Mogambo antifouling paints" loading="lazy" decoding="async" width="900" height="900"/></div>
+        <div class="pcard-body"><span>Paints &amp; oils</span><h3>Mogambo antifouling paints</h3><a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20saw%20this%20on%20the%20Sunrise%20Marine%20website.%20I%20want%20this%20product%3A%20Mogambo%20antifouling%20paints.%20What%20is%20the%20price%3F" target="_blank" rel="noopener">Ask for price <i>↗</i></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR SHOP ============ -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker reveal">Our shop</p>
+      <h2 class="reveal">This is Sunrise Marine.</h2>
+      <p class="reveal">The blue shed by the New Ferry Wharf, Mazagaon. Walk in, describe the part, and our team will find it on the wall or in the godown.</p>
+    </div>
+    <div class="shop-grid">
+      <figure class="shop-tile t0 reveal"><img src="assets/shop/shop-front.webp" alt="The shop at Ferry Wharf" loading="lazy" decoding="async"/><figcaption>The shop at Ferry Wharf</figcaption></figure>
+      <figure class="shop-tile t1 reveal"><img src="assets/shop/shop-aisle.webp" alt="Inside the shop" loading="lazy" decoding="async"/><figcaption>Inside the shop</figcaption></figure>
+      <figure class="shop-tile t2 reveal"><img src="assets/shop/shop-counter.webp" alt="Stocked wall to wall" loading="lazy" decoding="async"/><figcaption>Stocked wall to wall</figcaption></figure>
+      <figure class="shop-tile t3 reveal"><img src="assets/shop/shop-display.webp" alt="Display and fittings" loading="lazy" decoding="async"/><figcaption>Display and fittings</figcaption></figure>
+      <figure class="shop-tile t4 reveal"><img src="assets/shop/shop-entrance.webp" alt="Fresh stock at the door" loading="lazy" decoding="async"/><figcaption>Fresh stock at the door</figcaption></figure>
+      <figure class="shop-tile t5 reveal"><img src="assets/shop/shop-godown.webp" alt="Our rope and net godown" loading="lazy" decoding="async"/><figcaption>Our rope and net godown</figcaption></figure>
+      <figure class="shop-tile t6 reveal"><img src="assets/shop/shop-garmin.webp" alt="Garmin electronics counter" loading="lazy" decoding="async"/><figcaption>Garmin electronics counter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="cta-water"></div>
+  <div class="wrap cta-inner reveal">
+    <p class="kicker">Commercial &amp; bulk requirements</p>
+    <h2>Have a vessel or project requirement?</h2>
+    <p>Share the product, quantity and specifications. The Sunrise Marine team can discuss your requirement and confirm availability directly.</p>
+    <div class="p2-cta">
+      <a href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20found%20Sunrise%20Marine%20on%20your%20website.%20I%20want%20to%20send%20a%20bulk%20enquiry." class="btn btn-gold" target="_blank" rel="noopener">Send a Bulk Enquiry on WhatsApp</a>
+      <a href="tel:+919820519116" class="btn btn-glass">Call the Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker reveal">Word on the wharf</p>
+      <h2 class="reveal">What customers say</h2>
+    </div>
+    <div class="review-grid">
+      <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>“Great store for marine equipment — the service really stands out.”</blockquote><figcaption>Google review</figcaption></figure>
+      <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>“Excellent service, and the products are genuinely good quality.”</blockquote><figcaption>Google review</figcaption></figure>
+      <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>“Best shop around for marine and fishing equipment.”</blockquote><figcaption>Google review</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="kicker reveal">Visit &amp; hours</p>
+      <h2 class="reveal">Find us at the wharf</h2>
+      <div class="map reveal">
+        <iframe title="Sunrise Marine location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=New+Ferry+Wharf,+Mazagaon,+Mumbai&output=embed"></iframe>
+      </div>
+    </div>
+    <aside class="visit-card reveal">
+      <h3>Sunrise Marine</h3>
+      <div class="open-now" id="openNow2"><i></i><span>Checking…</span></div>
+      <dl>
+        <dt>Address</dt><dd>Shop no. —, Near New Ferry Wharf, Mazagaon, Mumbai, Maharashtra</dd>
+        <dt>Phone</dt><dd><a href="tel:+919820519116">+91 98205 19116</a></dd>
+      </dl>
+      <table class="hours" id="hoursTable">
+        <tr data-d="1"><td>Monday</td><td>11:00 AM – 8:00 PM</td></tr>
+        <tr data-d="2"><td>Tuesday</td><td>11:00 AM – 8:00 PM</td></tr>
+        <tr data-d="3"><td>Wednesday</td><td>11:00 AM – 8:00 PM</td></tr>
+        <tr data-d="4"><td>Thursday</td><td>11:00 AM – 8:00 PM</td></tr>
+        <tr data-d="5"><td>Friday</td><td>11:00 AM – 8:00 PM</td></tr>
+        <tr data-d="6"><td>Saturday</td><td>11:00 AM – 8:00 PM</td></tr>
+        <tr data-d="0"><td>Sunday</td><td>11:00 AM – 1:00 PM</td></tr>
+      </table>
+      <a class="btn btn-gold block" href="https://www.google.com/maps/dir/?api=1&destination=New+Ferry+Wharf+Mazagaon+Mumbai" target="_blank" rel="noopener">Get Directions</a>
+      <a class="btn btn-glass block" href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20found%20Sunrise%20Marine%20on%20your%20website.%20I%20want%20to%20enquire%20about%20a%20product." target="_blank" rel="noopener">Message on WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <a href="#top" class="brand"><span class="brand-text"><b>SUNRISE MARINE</b><small>SHIP CHANDLERS · MUMBAI</small></span></a>
+    <nav><a href="#stock">Stock List</a><a href="#products">Products</a><a href="#visit">Visit &amp; Hours</a><a href="tel:+919820519116">+91 98205 19116</a></nav>
+    <small>© <span id="yr"></span> Sunrise Marine. All rights reserved.</small>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919820519116?text=Hi%20Hatim%20Bhai%2C%20I%20found%20Sunrise%20Marine%20on%20your%20website.%20I%20want%20to%20enquire%20about%20a%20product." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>

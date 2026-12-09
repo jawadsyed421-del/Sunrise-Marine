@@ -1,0 +1,6 @@
+# Unused build leftovers (page does not load them)
+assets/ship-8k.png
+assets/ship.webp
+assets/water.svg
+.claude/settings.local.json
+__pycache__/
