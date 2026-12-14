@@ -1,0 +1,10 @@
+{
+  "appId": "com.sunrisemarine.app",
+  "appName": "Sunrise Marine",
+  "webDir": "www",
+  "server": {
+    "allowNavigation": ["jawadsyed421-del.github.io"]
+  },
+  "android": { "backgroundColor": "#062a3b" },
+  "ios": { "backgroundColor": "#062a3b", "contentInset": "always" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "sunrise-marine-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android / iOS app for Sunrise Marine. Loads the live website, so website updates reach the app automatically.",
+  "scripts": {
+    "copy-web": "node scripts/copy-web.js",
+    "icons": "node scripts/make-icons.js && npx capacitor-assets generate --android --ios --iconBackgroundColor \"#062a3b\" --splashBackgroundColor \"#062a3b\"",
+    "sync": "npm run copy-web && npx cap sync",
+    "build:android": "npm run sync && cd android && gradlew.bat assembleDebug",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/core": "^7.4.4",
+    "@capacitor/ios": "^7.4.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.4",
+    "sharp": "^0.33.5"
+  }
+}

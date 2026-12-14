@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sunrise Marine</title>
+<style>
+  html,body{margin:0;height:100%;background:#062a3b;color:#cfe8f0;font:500 15px/1.4 system-ui,sans-serif}
+  body{display:grid;place-items:center;text-align:center}
+  img{width:120px;height:120px;border-radius:28px;animation:p 1.6s ease-in-out infinite}
+  p{margin:1.2rem 0 0;letter-spacing:.12em;font-size:12px;opacity:.75}
+  @keyframes p{50%{opacity:.6;transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div><img src="site/assets/icons/icon-512.png" alt="" /><p>SUNRISE MARINE</p></div>
+<script>
+  // The app always shows the LIVE website, so any update pushed to the website
+  // appears in the app on the next launch. If the website can't be reached
+  // (no internet, server down), the copy bundled inside the app is shown instead.
+  var LIVE_URL = 'https://jawadsyed421-del.github.io/Sunrise-Marine/';
+  var BUNDLED = 'site/index.html';
+  var done = false;
+  function go(url) { if (!done) { done = true; location.replace(url); } }
+  var timer = setTimeout(function () { go(BUNDLED); }, 6000);
+  fetch(LIVE_URL + 'manifest.webmanifest?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { clearTimeout(timer); go(r.ok ? LIVE_URL : BUNDLED); })
+    .catch(function () { clearTimeout(timer); go(BUNDLED); });
+</script>
+</body>
+</html>

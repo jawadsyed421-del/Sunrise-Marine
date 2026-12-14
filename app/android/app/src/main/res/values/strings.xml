@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sunrise Marine</string>
+    <string name="title_activity_main">Sunrise Marine</string>
+    <string name="package_name">com.sunrisemarine.app</string>
+    <string name="custom_url_scheme">com.sunrisemarine.app</string>
+</resources>
