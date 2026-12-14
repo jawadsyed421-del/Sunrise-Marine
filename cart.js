@@ -2,7 +2,7 @@
    Customers add products with quantities, then send one WhatsApp message
    to the shop that lists every item with a link to its photo. */
 (() => {
-  const PHONE = '919820519116';
+  const PHONE = '919022519116';
   const OWNER = 'Hatim Bhai';
   const KEY = 'sm-cart-v1';
   // Photos must be reachable by the owner's phone: use this site's own address
@@ -203,7 +203,7 @@
       x.fillStyle = '#8fe6f7'; x.font = '800 26px Manrope, Arial, sans-serif'; x.fillText(`Qty: ${cart[id]}`, cx + 20, cy + T + CAP - 12);
     });
     x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 20px Manrope, Arial, sans-serif';
-    x.fillText('Sunrise Marine · Ferry Wharf, Mazagaon, Mumbai · +91 98205 19116', P, H - 40);
+    x.fillText('Sunrise Marine · Ferry Wharf, Mazagaon, Mumbai · +91 90225 19116', P, H - 40);
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
     return new File([blob], 'sunrise-marine-enquiry.jpg', { type: 'image/jpeg' });
   }
@@ -239,7 +239,7 @@
     sendBtn.disabled = true; sendBtn.textContent = 'Attaching photos…';
     try {
       const file = await picture;
-      const text = `To: ${OWNER} (Sunrise Marine) +91 98205 19116\n\n` + message(false);
+      const text = `To: ${OWNER} (Sunrise Marine) +91 90225 19116\n\n` + message(false);
       if (file && navigator.canShare({ files: [file], text })) await navigator.share({ files: [file], text });
       else openWhatsApp();
     } catch (e) {
@@ -247,7 +247,7 @@
     }
     sendBtn.disabled = false; sendBtn.textContent = 'Send on WhatsApp';
   });
-  if (canShareFiles) $('#cartHint').textContent = 'Your list goes as one picture with every product photo, name and quantity. Pick WhatsApp, then Hatim Bhai (+91 98205 19116).';
+  if (canShareFiles) $('#cartHint').textContent = 'Your list goes as one picture with every product photo, name and quantity. Pick WhatsApp, then Hatim Bhai (+91 90225 19116).';
 
   render();
 })();
