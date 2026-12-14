@@ -2,8 +2,8 @@
 // Pages, scripts and styles are fetched network-first, so every website update
 // shows up on the next visit (browser, installed PWA, and the mobile app alike).
 // The cached copy is only used when the device is offline.
-const CACHE = 'sunrise-marine-v1';
-const CORE = ['./', 'index.html', 'products.html', 'styles.css', 'main.js', 'cart.js', 'products.js', 'manifest.webmanifest', 'assets/icons/icon-192.png'];
+const CACHE = 'sunrise-marine-v2';
+const CORE = ['./', 'index.html', 'products.html', 'styles.css', 'main.js', 'cart.js', 'products.js', 'whatsapp.js', 'manifest.webmanifest', 'assets/icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

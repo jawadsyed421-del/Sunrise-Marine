@@ -208,7 +208,9 @@
     return new File([blob], 'sunrise-marine-enquiry.jpg', { type: 'image/jpeg' });
   }
 
-  const canShareFiles = !!(navigator.canShare && navigator.share) && matchMedia('(pointer:coarse)').matches &&
+  // Android: skip the share menu (it lets the phone pick WhatsApp Business) and open
+  // the regular WhatsApp chat directly; the message carries a photo link per product.
+  const canShareFiles = !/Android/i.test(navigator.userAgent) && !!(navigator.canShare && navigator.share) && matchMedia('(pointer:coarse)').matches &&
     (() => { try { return navigator.canShare({ files: [new File([''], 'x.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; } })();
 
   // Build the picture ahead of the tap: the share sheet must open straight after it.
@@ -225,7 +227,9 @@
   nameIn.addEventListener('input', schedulePrepare);
   document.addEventListener('click', e => { if (e.target.closest('.add-btn,[data-step],[data-rm]')) schedulePrepare(); });
 
-  const openWhatsApp = () => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+  const openWhatsApp = () => window.openWhatsApp
+    ? window.openWhatsApp(PHONE, message())
+    : window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
 
   const sendBtn = $('#cartSend');
   sendBtn.addEventListener('click', async () => {
